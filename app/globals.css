@@ -1,0 +1,276 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --cream: #fdf8f3;
+  --cream-dark: #f5ece1;
+  --brown: #6b4226;
+  --brown-light: #8b6344;
+  --brown-dark: #4a2e1a;
+  --text: #3a2a1a;
+  --text-light: #7a6a5a;
+  --white: #ffffff;
+  --border: #e0d5c8;
+  --focus: #d4a574;
+  --success: #4a7c59;
+}
+
+body {
+  background: var(--cream);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px 16px 60px;
+}
+
+/* Header */
+.header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--brown);
+  margin-bottom: 8px;
+}
+
+.header p {
+  font-size: 0.95rem;
+  color: var(--text-light);
+  max-width: 500px;
+  margin: 0 auto;
+  line-height: 1.5;
+}
+
+/* Action bar */
+.action-bar {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 10px 24px;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+
+.btn-primary {
+  background: var(--brown);
+  color: var(--white);
+}
+
+.btn-primary:hover {
+  background: var(--brown-dark);
+}
+
+.btn-secondary {
+  background: var(--white);
+  color: var(--brown);
+  border: 2px solid var(--border);
+}
+
+.btn-secondary:hover {
+  border-color: var(--brown);
+}
+
+.btn-success {
+  background: var(--success);
+  color: var(--white);
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--brown-dark);
+  color: var(--white);
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  z-index: 100;
+  animation: fadeInUp 0.3s ease;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+/* Day sections */
+.day-section {
+  margin-bottom: 28px;
+}
+
+.day-header {
+  background: var(--brown);
+  color: var(--white);
+  padding: 12px 20px;
+  border-radius: 10px 10px 0 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.day-header .special {
+  font-weight: 400;
+  opacity: 0.85;
+  font-size: 0.9rem;
+  margin-left: 8px;
+}
+
+/* Table */
+.meal-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--white);
+  border-radius: 0 0 10px 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.meal-table th {
+  background: var(--cream-dark);
+  text-align: left;
+  padding: 10px 16px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-light);
+  border-bottom: 1px solid var(--border);
+}
+
+.meal-table td {
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.95rem;
+  vertical-align: middle;
+}
+
+.meal-table tr:last-child td {
+  border-bottom: none;
+}
+
+.meal-table tr:nth-child(even) {
+  background: var(--cream);
+}
+
+.meal-table tr:hover {
+  background: var(--cream-dark);
+}
+
+/* Editable cells */
+.editable {
+  cursor: text;
+  border-radius: 4px;
+  padding: 2px 4px;
+  margin: -2px -4px;
+  transition: all 0.15s;
+  min-height: 1.4em;
+  outline: none;
+}
+
+.editable:hover {
+  background: rgba(212, 165, 116, 0.15);
+}
+
+.editable:focus {
+  background: var(--white);
+  box-shadow: 0 0 0 2px var(--focus);
+}
+
+/* Meal type label */
+.meal-type {
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.time-cell {
+  color: var(--text-light);
+  white-space: nowrap;
+}
+
+/* Guidelines */
+.guidelines {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin-bottom: 28px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.guidelines h3 {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-light);
+  margin-bottom: 8px;
+}
+
+.guidelines ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.guidelines li {
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 4px 14px;
+  font-size: 0.85rem;
+  color: var(--text);
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .container {
+    padding: 16px 12px 48px;
+  }
+
+  .header h1 {
+    font-size: 1.5rem;
+  }
+
+  .meal-table th,
+  .meal-table td {
+    padding: 8px 10px;
+    font-size: 0.85rem;
+  }
+
+  .guidelines ul {
+    flex-direction: column;
+  }
+
+  .btn {
+    padding: 8px 16px;
+    font-size: 0.85rem;
+  }
+}
